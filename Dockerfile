@@ -5,7 +5,7 @@ RUN apk add --no-cache ca-certificates \
 
 COPY --from=teddysun/xray:latest /usr/bin/xray /usr/bin/xray
 
-COPY ./config.json /etc/xray/config.json
+COPY ./config-generated.json /etc/xray/config.json
 
 EXPOSE 443
 
