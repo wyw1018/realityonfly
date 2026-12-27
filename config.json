@@ -1,0 +1,107 @@
+{
+    "log": {
+        "loglevel": "warning"
+    },
+    "inbounds": [
+  {
+    "tag": "vless-in",
+    "listen": "0.0.0.0",
+    "port": 443,
+    "protocol": "vless",
+    "settings": {
+      "clients": [
+        {
+          "id": "$UUID",
+          "flow": "xtls-rprx-vision"
+        }
+      ],
+      "decryption": "none"
+    },
+    "streamSettings": {
+      "network": "tcp",
+      "security": "reality",
+      "realitySettings": {
+        "show": false,
+        "dest": "www.microsoft.com:443",
+        "xver": 0,
+        "serverNames": [
+          "www.microsoft.com"
+        ],
+        "privateKey": "qLUBl3UKsfPT3-MD9gxV-Rhccr3w_Np0jV865XgWu3c",
+        "shortIds": [
+          "0123456789abcdef"
+        ]
+      }
+    },
+    "sniffing": {
+      "enabled": true,
+      "destOverride": [
+        "http",
+        "tls",
+        "quic"
+      ]
+    }
+  }
+],
+    "outbounds": [
+        {
+            "protocol": "freedom"
+        },
+        {
+         "tag": "wireguard",
+         "protocol": "wireguard",
+         "settings": {
+           "secretKey": "$secretKey",
+           "address": ["2a11:6c7:f09:536::2/64"],
+           "peers": [
+             {
+               "endpoint": "148.59.165.6:21346",
+               "publicKey": "+9LiU+fejT+KzvuOzYlY848Y9iwXuKxcU65PPHwaCnM=",
+               "allowedIPs": ["0.0.0.0/0", "::/0"]
+             }
+           ],
+           "noKernelTun": false,
+           "mtu": 1420,
+           "reserved": [0, 0, 0]
+         }
+       },
+       {
+        "tag": "warp-masque",
+        "protocol": "masque",
+        "settings": {
+          "address": "162.159.198.2",
+          "port": 443
+         },
+         "streamSettings": {
+           "method": "masque",
+           "masqueSettings": {
+             "warp": {
+               "privateKey": "MHcCAQEEIOefTDN0zSjSl59YjQv1TbURKTJZ1vyhG2R117nCPW+MoAoGCCqGSM49AwEHoUQDQgAEPylpyo7CNb+cZy2OtoxCg/FBhw4BJhJ1THkM6CefQDt1MWG9vK2thGWYxP3FeHErcZTJN2VuTKCcDNvFsm8NzA==",
+               "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r+/h4mcG7SxI8tsW8OR1A5tv/zCzVbCRRh2t87/kxnP6lAy0lkr7qYwu+ox+k3dr6w==",
+               "address": [
+                 "172.16.0.2/32",
+                 "2606:4700:110:8bf0:2931:477f:811:f7e8/128"
+               ]
+             }
+          },
+          "security": "tls",
+          "tlsSettings": {
+            "serverName": "speed.cloudflare.com",
+            "alpn": [
+              "h2"
+            ]
+          }
+        }
+      }
+    ],
+    "routing": {
+      "domainStrategy": "AsIs",
+      "type": "field",
+      "rules": [
+        {
+         "domain": ["geosite:anthropic", "geosite:openai", "geosite:google-gemini", "geosite:category-ai-!cn"],
+         "outboundTag": "wireguard"
+         }
+       ]
+    }
+}
