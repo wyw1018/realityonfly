@@ -1,15 +1,29 @@
 name: Fly Deploy
+
 on:
   push:
     branches:
-      - main    # change to main if needed
+      - main
+
+env:
+  UUID: ${{ vars.UUID }}
+
 jobs:
   deploy:
     name: Deploy app
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v5
+
+      - name: Generate Xray config
+        run: |
+          : "${UUID:?UUID variable is missing}"
+          sed "s/\$UUID/${UUID}/g" config.json > config-generated.json
+
       - uses: superfly/flyctl-actions/setup-flyctl@master
-      - run: flyctl deploy --remote-only
+
+      - name: Deploy to Fly.io
+        run: flyctl deploy --remote-only
         env:
           FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
