@@ -16,11 +16,6 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - name: Generate Xray config
-        run: |
-          : "${UUID:?UUID variable is missing}"
-          sed "s/\$UUID/${UUID}/g" config.json > config-generated.json
-
       - uses: superfly/flyctl-actions/setup-flyctl@master
 
       - name: Deploy to Fly.io
