@@ -11,7 +11,7 @@
     "settings": {
       "clients": [
         {
-          "id": "ad77ca11-a7f8-4e50-a260-2cda9bef718b",
+          "id": "dec91252-fdb7-4e69-85f3-9ff8ab178233",
           "flow": "xtls-rprx-vision"
         }
       ],
@@ -27,7 +27,7 @@
         "serverNames": [
           "www.microsoft.com"
         ],
-        "privateKey": "qLUBl3UKsfPT3-MD9gxV-Rhccr3w_Np0jV865XgWu3c",
+        "privateKey": "KFDDOKjJXoOKuDCVZVyHoRjHuC-zjJ1ju8j23o-KOXw",
         "shortIds": [
           "0123456789abcdef"
         ]
