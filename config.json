@@ -18,7 +18,7 @@
       "decryption": "none"
     },
     "streamSettings": {
-      "network": "tcp",
+      "method": "raw",
       "security": "reality",
       "realitySettings": {
         "show": false,
