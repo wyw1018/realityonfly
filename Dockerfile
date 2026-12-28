@@ -11,6 +11,6 @@ RUN apk add --no-cache ca-certificates \
 
 COPY ./config.json /etc/xray/config.json
 
-EXPOSE 443
+#EXPOSE 443
 
-CMD ["/usr/bin/xray", "run", "-c", "/etc/xray/config.json"]
+#CMD ["/usr/bin/xray", "run", "-c", "/etc/xray/config.json"]
