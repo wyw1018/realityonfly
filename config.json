@@ -11,14 +11,14 @@
     "settings": {
       "clients": [
         {
-          "id": "$UUID",
+          "id": "ad77ca11-a7f8-4e50-a260-2cda9bef718b",
           "flow": "xtls-rprx-vision"
         }
       ],
       "decryption": "none"
     },
     "streamSettings": {
-      "method": "raw",
+      "network": "raw",
       "security": "reality",
       "realitySettings": {
         "show": false,
